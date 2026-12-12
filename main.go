@@ -5,7 +5,9 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/gianged/cdms-takehome/repositories"
 	"github.com/gianged/cdms-takehome/routes"
+	"github.com/gianged/cdms-takehome/services"
 )
 
 func main() {
@@ -23,7 +25,9 @@ func serviceRun() error {
 	}
 	defer pool.Close()
 
-	mux := routes.Router()
+	repo := repositories.NewItemRepository(pool)
+	service := services.NewItemService(repo)
+	mux := routes.Router(service)
 
 	server := &http.Server{
 		Addr:              ":" + cfg.port,

@@ -54,6 +54,28 @@ func (r *ItemRepository) GetById(ctx context.Context, id string) (models.Item, e
 	return item, nil
 }
 
+func (r *ItemRepository) Upsert(ctx context.Context, itemId string, fields ItemFields) (int64, error) {
+	row, err := r.pool.Exec(ctx, `
+		INSERT INTO items (item_id, version, name, description, quantity)
+		VALUES ($1, 1, $2, $3, $4)
+		ON CONFLICT (item_id) DO UPDATE
+		SET name = EXCLUDED.name,
+			description = EXCLUDED.description,
+			quantity = EXCLUDED.quantity,
+			version = items.version + 1,
+			update_at = statement_timestamp()
+		WHERE (items.name, items.description, items.quantity)
+			IS DISTINCT FROM
+			(EXCLUDED.name, EXCLUDED.description, EXCLUDED.quantity)`,
+		itemId, fields.Name, fields.Description, fields.Quantity)
+	if err != nil {
+		return 0, fmt.Errorf("Upsert uitem %s: %w", itemId, err)
+	}
+
+	return row.RowsAffected(), nil
+}
+
+// Deprecated: see `Upsert`, I write this before upsert but I will just leave it here.
 func (r *ItemRepository) Update(ctx context.Context, id string, fields ItemFields) (models.Item, error) {
 	row := r.pool.QueryRow(ctx, `
 		UPDATE items
@@ -75,6 +97,7 @@ func (r *ItemRepository) Update(ctx context.Context, id string, fields ItemField
 	return item, nil
 }
 
+// Deprecated: see `Upsert`, I write this before upsert but I will just leave it here.
 func (r *ItemRepository) Create(ctx context.Context, itemId string, fields ItemFields) (models.Item, error) {
 	row := r.pool.QueryRow(ctx, `
 		INSERT INTO items (item_id, version, name, description, quantity)

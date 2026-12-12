@@ -1,8 +1,19 @@
 package routes
 
-import "net/http"
+import (
+	"net/http"
 
-func Router() *http.ServeMux {
+	"github.com/gianged/cdms-takehome/routes/handlers"
+	"github.com/gianged/cdms-takehome/services"
+)
+
+func Router(service *services.ItemService) *http.ServeMux {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /items", handlers.ListItems(service))
+
+	upload := handlers.Upload(service)
+	mux.HandleFunc("POST /upload", upload)
+	mux.HandleFunc("POST /webhooks/upload", upload)
+
 	return mux
 }
