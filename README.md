@@ -36,7 +36,7 @@ docker compose up --build
 - Correctness/Concurrency: partly
   - The original plan, I was planning `idempotency key` with the `file hash`, so a client uploading multiple file same name, the backend only process the file once. It reject and return `409` after.
   - The current implementation, it could handle multiple file at same time, it act something like: the first doc win, insert -> 2nd, go to. If duplication, update instead.
-  - I also have another concurrency concept which needing to check version of a file. If older version -> reject
+  - I also have another concurrency concept which needing to check version of an excel file. If older version -> reject
 - Load test via k6
 - Paging the items
 
