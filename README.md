@@ -29,8 +29,8 @@ docker compose up --build
 ### What not done:
 
 - Interation tests: this should have test with interaction from data to db.
-- Graceful shut down: when application close, the app should sending a stop signal, stop recieving more outbound requests
-- Circuit breaker: when the app crash, or something happened, it should tell other service to stop sending more signmal.
+- Graceful shutdown: when application close, the app should sending a stop signal, stop recieving more outbound requests
+- Circuit-breaker: when the app crash, or something happened, it should tell other service to stop sending more signmal.
 - Correct logging: need for metrics, logs,...
 - API just show generic message instead detail message from app-logs
 - Correctness/Concurrency: partly
