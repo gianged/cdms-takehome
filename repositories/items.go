@@ -117,7 +117,6 @@ func (r *ItemRepository) Create(ctx context.Context, itemId string, fields ItemF
 func scanItem(row pgx.Row) (models.Item, error) {
 	var item models.Item
 	err := row.Scan(
-		&item.Id,
 		&item.ItemId,
 		&item.Version,
 		&item.Name,

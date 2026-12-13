@@ -15,5 +15,7 @@ func Router(service *services.ItemService) *http.ServeMux {
 	mux.HandleFunc("POST /upload", upload)
 	mux.HandleFunc("POST /webhooks/upload", upload)
 
+	mux.HandleFunc("POST /dev/seed", handlers.SeedItems(service))
+
 	return mux
 }

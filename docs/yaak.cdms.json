@@ -1,0 +1,205 @@
+{
+  "yaakVersion": "2026.9.1",
+  "yaakSchema": 4,
+  "timestamp": "2026-12-13T10:48:11.650276119",
+  "resources": {
+    "workspaces": [
+      {
+        "model": "workspace",
+        "id": "wk_FPg6gAUvqf",
+        "createdAt": "2026-12-13T05:27:46.229269475",
+        "updatedAt": "2026-12-13T05:27:46.229269975",
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "cdms",
+        "encryptionKeyChallenge": null,
+        "settingValidateCertificates": true,
+        "settingFollowRedirects": true,
+        "settingRequestTimeout": 0,
+        "settingRequestMessageSize": 67108864,
+        "settingDnsOverrides": [],
+        "settingSendCookies": true,
+        "settingStoreCookies": true,
+        "settingHttpVersion": "auto"
+      }
+    ],
+    "environments": [],
+    "folders": [],
+    "httpRequests": [
+      {
+        "model": "http_request",
+        "id": "rq_2nm8dSa8dm",
+        "createdAt": "2026-12-13T07:53:47.748475226",
+        "updatedAt": "2026-12-13T07:58:38.004186140",
+        "workspaceId": "wk_FPg6gAUvqf",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "form": [
+            {
+              "enabled": true,
+              "file": "/home/giang/Desktop/excel-bug.xlsx",
+              "id": "mjGyVrG8Kw",
+              "name": "file"
+            },
+            {
+              "enabled": true,
+              "id": "f3h7A8rhZ5",
+              "name": "",
+              "value": ""
+            }
+          ]
+        },
+        "bodyType": "multipart/form-data",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "",
+            "value": "",
+            "id": "qyCgewD78t"
+          },
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "multipart/form-data",
+            "id": "DeZEMtaNkC"
+          }
+        ],
+        "method": "POST",
+        "name": "",
+        "sortPriority": -1797139670140.0,
+        "url": "127.0.0.1:6969/upload",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_KRqzStyWA5",
+        "createdAt": "2026-12-13T05:44:52.581500680",
+        "updatedAt": "2026-12-13T05:45:42.209619316",
+        "workspaceId": "wk_FPg6gAUvqf",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "POST",
+        "name": "",
+        "sortPriority": -1797140692581.0,
+        "url": "127.0.0.1:6969/dev/seed",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "amount",
+            "value": "1000",
+            "id": "Zk5s5vENgj"
+          },
+          {
+            "enabled": true,
+            "name": "",
+            "value": "",
+            "id": "uJbjX8Xxs4"
+          }
+        ],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_mVixKUBYaA",
+        "createdAt": "2026-12-13T05:27:50.140793384",
+        "updatedAt": "2026-12-13T05:28:24.455023410",
+        "workspaceId": "wk_FPg6gAUvqf",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "",
+        "sortPriority": -1797139670140.0,
+        "url": "127.0.0.1:6969/items",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      }
+    ],
+    "grpcRequests": [],
+    "websocketRequests": []
+  }
+}
